@@ -5,6 +5,8 @@
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute("settings", typeof(SettingsPage));
+            Routing.RegisterRoute("game", typeof(GamePage));
         }
     }
 }

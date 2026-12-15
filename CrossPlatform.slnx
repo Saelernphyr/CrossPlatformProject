@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="CrossPlatform/CrossPlatform.csproj" />
+  <Project Path="CrossPlatform/CrossPlatform.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
