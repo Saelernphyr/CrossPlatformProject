@@ -3,12 +3,19 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+.nuspec/
+.buildtasks/
+templatesTest/
+
 # User-specific files
 *.rsuser
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
+/src/Controls/tests/TestCases.HostApp/MauiProgram.user.cs
+CustomAgentLogsTmp/
+.github/.baseline-state.json
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -29,7 +36,6 @@ x86/
 bld/
 [Bb]in/
 [Oo]bj/
-[Oo]ut/
 [Ll]og/
 [Ll]ogs/
 
@@ -40,6 +46,7 @@ bld/
 
 # Visual Studio 2017 auto generated files
 Generated\ Files/
+Generated/
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
@@ -182,9 +189,6 @@ publish/
 # Publish Web Output
 *.[Pp]ublish.xml
 *.azurePubxml
-# Note: Comment the next line if you want to checkin your web deploy settings,
-# but database connection strings (with potential passwords) will be unencrypted
-*.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to
@@ -317,8 +321,8 @@ __pycache__/
 *.pyc
 
 # Cake - Uncomment if you are using it
-# tools/**
-# !tools/packages.config
+tools/**
+!tools/packages.config
 
 # Tabs Studio
 *.tss
@@ -361,3 +365,36 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+.DS_Store
+
+# Android Studio
+.gradle/
+.idea/
+local.properties
+
+# Directory Build overrides for local setups
+Directory.Build.Override.props
+
+# Only the "snapshots" directory should be added to Git, not the "snapshots-diff" directory
+snapshots-diff/
+
+#install of dotnet version
+/.dotnet
+.dotnet
+temp
+.packages
+/src/Templates/.tempTemplateOutput
+
+# TypeScript source map files (generated artifacts)
+# Note: CSS map files in templates (e.g., bootstrap) are intentionally tracked
+*.js.map
+
+# Gradle build reports
+src/Core/AndroidNative/build/reports/
+
+
+# ci-scan reconciler JSON reports. Written to the working directory by
+# Invoke-CiScanReconcile.ps1 — both by its default -OutputPath and by the
+# explicit path the workflow passes, so a local run leaves them untracked
+# in the repo root one `git add -A` away from being committed.
+ci-scan-reconcile-*.json
