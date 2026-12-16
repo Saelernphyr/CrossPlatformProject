@@ -30,8 +30,9 @@
 
             <Button x:Name="StartButton"
                     Text="Start Game"
+                    Clicked="StartButton_Clicked"
                     BackgroundColor="Teal"
-                    Margin="5, 100, 5, 5"
+                    Margin="5, 100, 5, 5">
             </Button>
             
             <Button x:Name="SettingsButton"

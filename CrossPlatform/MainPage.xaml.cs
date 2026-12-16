@@ -13,5 +13,10 @@
         {
             await Shell.Current.GoToAsync("settings");
         }
+
+        private async void StartButton_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("game");
+        }
     }
 }

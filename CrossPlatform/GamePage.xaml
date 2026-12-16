@@ -6,9 +6,23 @@
     <ContentPage.Resources>
         <drawables:GameDrawable x:Key="gameDrawable"/>
     </ContentPage.Resources>
-    <ScrollView>
-        <VerticalStackLayout>
-            <Label></Label>
+    
+    <ScrollView
+        BackgroundColor="{DynamicResource BackgroundColor}">
+        <VerticalStackLayout
+            VerticalOptions="Center">
+            <Label
+                Text="Level"
+                HorizontalOptions="Center"
+                />
+            <GraphicsView
+                x:Name="GameDisplay"
+                Drawable="{StaticResource gameDrawable}"
+                WidthRequest="300"
+                HeightRequest="1000"
+                BackgroundColor="#1d212e">
+
+            </GraphicsView>
         </VerticalStackLayout>
     </ScrollView>
 

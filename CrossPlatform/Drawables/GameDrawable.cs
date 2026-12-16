@@ -8,7 +8,7 @@ namespace CrossPlatform.Drawables
     {
         public void Draw(ICanvas canvas, RectF DrawableRect)
         {
-
+                
         }
     }
 }
