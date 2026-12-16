@@ -4,11 +4,25 @@
              x:Class="CrossPlatform.MainPage"
              Shell.NavBarIsVisible="False">
 
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius"
+                    Value="0"/>
+            <Setter Property="BorderColor"
+                    Value="{DynamicResource TextColor}"/>
+            <Setter Property="BorderWidth"
+                    Value="3"/>
+            <Setter Property="TextColor"
+                    Value="{DynamicResource TextColor}"/>
+            <Setter Property="WidthRequest"
+                    Value="300"/>
+        </Style>
+    </ContentPage.Resources>
+
     <ScrollView
         BackgroundColor="{DynamicResource BackgroundColor}">
         <VerticalStackLayout 
             VerticalOptions="Center">
-            
             <Image Source="breakout_game_logo.png"
                    WidthRequest="400"
                    >
@@ -17,22 +31,16 @@
             <Button x:Name="StartButton"
                     Text="Start Game"
                     BackgroundColor="Teal"
-                    BorderColor="{DynamicResource TextColor}"
-                    BorderWidth="3"
-                    TextColor="{DynamicResource TextColor}"
                     Margin="5, 100, 5, 5"
-                    WidthRequest="300">
             </Button>
             
             <Button x:Name="SettingsButton"
                     Text="Settings"
                     Clicked="SettingsButton_Clicked"
                     BackgroundColor="grey"
-                    BorderColor="{DynamicResource TextColor}"
-                    BorderWidth="3"
-                    TextColor="{DynamicResource TextColor}"
-                    Margin="5, 5, 5, 5"
-                    WidthRequest="300"></Button>
+                    Margin="5, 5, 5, 5">
+                
+            </Button>
             
         </VerticalStackLayout>
     </ScrollView>

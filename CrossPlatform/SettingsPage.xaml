@@ -3,9 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:CrossPlatform.Drawables"
              x:Class="CrossPlatform.SettingsPage">
-    <ScrollView>
-        <VerticalStackLayout>
-            <Label></Label>
+    <ScrollView
+        BackgroundColor="{DynamicResource BackgroundColor}">
+        <VerticalStackLayout
+            VerticalOptions="Center">
+            <Button></Button>
         </VerticalStackLayout>
     </ScrollView>
 
