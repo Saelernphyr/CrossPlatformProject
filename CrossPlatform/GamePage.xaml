@@ -19,7 +19,7 @@
                 x:Name="GameDisplay"
                 Drawable="{StaticResource gameDrawable}"
                 WidthRequest="300"
-                HeightRequest="1000"
+                HeightRequest="700"
                 BackgroundColor="#1d212e">
 
             </GraphicsView>

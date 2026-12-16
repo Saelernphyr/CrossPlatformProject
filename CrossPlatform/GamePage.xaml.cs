@@ -1,3 +1,4 @@
+using CrossPlatform.Drawables;
 using System.Timers;
 
 namespace CrossPlatform
@@ -9,13 +10,16 @@ namespace CrossPlatform
 		{
 			InitializeComponent();
 
+			
 			var timer = new System.Timers.Timer(1000);
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
+			timer.Start();
 		}
 
 		public void nextFrame(object source, ElapsedEventArgs e)
 		{
-			this.GameDisplay.Invalidate();
+			var graphicsView = this.GameDisplay;
+			graphicsView.Invalidate();
 		}
 	}
 }
