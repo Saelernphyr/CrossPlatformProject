@@ -16,6 +16,8 @@
                     Value="{DynamicResource TextColor}"/>
             <Setter Property="WidthRequest"
                     Value="300"/>
+            <Setter Property="FontFamily"
+                    Value="dpcomic"/>
         </Style>
     </ContentPage.Resources>
 

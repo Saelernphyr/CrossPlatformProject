@@ -20,8 +20,10 @@
                 Drawable="{StaticResource gameDrawable}"
                 WidthRequest="300"
                 HeightRequest="700"
-                BackgroundColor="#1d212e">
-
+                BackgroundColor="#1d212e"
+                StartInteraction="GameDisplay_StartInteraction"
+                DragInteraction="GameDisplay_DragInteraction">
+            
             </GraphicsView>
         </VerticalStackLayout>
     </ScrollView>

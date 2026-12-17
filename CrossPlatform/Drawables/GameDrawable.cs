@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Android.Graphics.Fonts;
+using Android.Renderscripts;
+using System;
 using System.Collections.Generic;
 using System.Text;
 namespace CrossPlatform.Drawables
@@ -14,25 +16,55 @@ namespace CrossPlatform.Drawables
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Normal","Normal","Normal","Normal","Normal",}
-            } ;
+                "Normal","Normal","Normal","Normal","Normal","Normal",},
 
+                {"Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Stone","Stone","Normal","Normal","Stone","Stone",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Stone","Stone","Normal","Normal",},
+
+                {"Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Stone","Stone","Normal","Normal",
+                "Normal","Stone","Normal","Normal","Stone","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Stone","Normal","Normal","Stone","Normal",}
+            };
+        public static string gameState = "Start";
+        public static float paddlePosition = 125;
+        public static int paddleVelocity = 0;
         public void Draw(ICanvas canvas, RectF DrawableRect)
+        {
+            switch (gameState)
+            {
+                default: break;
+                case "Start": drawStart(canvas, DrawableRect); break;
+                case "Game": drawGame(canvas, DrawableRect); break;
+            }
+        }
+
+        private void drawGame(ICanvas canvas, RectF DrawableRect)
         {
             var brickDrawX = 0;
             var brickDrawY = 0;
             for (var i = 0; i < levelLayout.GetLength(1); i++)
             {
-                
+
                 switch (levelLayout[0, i])
                 {
                     case "Blank":
-                        if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; } 
-                        brickDrawX += 50; 
-                        break;
-                    default : 
                         if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; }
-                        
+                        brickDrawX += 50;
+                        break;
+                    default:
+                        if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; }
+
                         switch (brickDrawY)
                         {
                             default: canvas.FillColor = Colors.White; break;
@@ -49,6 +81,13 @@ namespace CrossPlatform.Drawables
                         break;
                 }
             }
+        }
+
+        private void drawStart(ICanvas canvas, RectF DrawableRect)
+        {
+            canvas.Font = new Microsoft.Maui.Graphics.Font("dpcomic");
+            canvas.FontColor = Colors.White;
+            canvas.DrawString("Click to begin game", 150, 250, HorizontalAlignment.Center);
         }
     }
 }
