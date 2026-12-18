@@ -11,7 +11,7 @@ namespace CrossPlatform
 			InitializeComponent();
 
 			
-			var timer = new System.Timers.Timer(1000);
+			var timer = new System.Timers.Timer(20);
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
 			timer.Start();
 		}
@@ -32,8 +32,11 @@ namespace CrossPlatform
 			if (e.Touches.Length > 0)
 			{
 				PointF currentPosition = e.Touches[0];
-				GameDrawable.paddleVelocity = (int)(GameDrawable.paddlePosition - currentPosition.X);
-				GameDrawable.paddlePosition = currentPosition.X;
+				if (currentPosition.X - 25 > 0 && currentPosition.X - 25 < 250)
+				{
+					GameDrawable.paddleVelocity = (int)(GameDrawable.paddlePosition - currentPosition.X);
+					GameDrawable.paddlePosition = currentPosition.X - 25;
+				}
 			}
         }
     }

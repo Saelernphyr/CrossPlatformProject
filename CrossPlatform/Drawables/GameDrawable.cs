@@ -1,5 +1,4 @@
-﻿using Android.Graphics.Fonts;
-using Android.Renderscripts;
+﻿using Microsoft.Maui.Graphics.Platform;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -39,6 +38,11 @@ namespace CrossPlatform.Drawables
         public static string gameState = "Start";
         public static float paddlePosition = 125;
         public static int paddleVelocity = 0;
+        int ballPositionX = 150;
+        int ballPositionY = 540;
+        int ballVelocityX = 1;
+        int ballVelocityY = -1;
+        RectF[] brickReferences = new RectF[48];
         public void Draw(ICanvas canvas, RectF DrawableRect)
         {
             switch (gameState)
@@ -76,11 +80,17 @@ namespace CrossPlatform.Drawables
                             case 175: canvas.FillColor = Colors.Cyan; break;
                         }
 
-                        canvas.FillRectangle(brickDrawX, brickDrawY, 50, 25);
+                        brickReferences[i] = new RectF(brickDrawX, brickDrawY, 50, 25);
+                        canvas.FillRectangle(brickReferences[i]);
                         brickDrawX += 50;
                         break;
                 }
             }
+
+            canvas.FillColor = Colors.Grey;
+            canvas.FillRectangle(paddlePosition, 600, 50, 15);
+
+            
         }
 
         private void drawStart(ICanvas canvas, RectF DrawableRect)

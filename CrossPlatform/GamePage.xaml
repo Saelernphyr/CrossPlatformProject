@@ -7,7 +7,7 @@
         <drawables:GameDrawable x:Key="gameDrawable"/>
     </ContentPage.Resources>
     
-    <ScrollView
+    <VerticalStackLayout
         BackgroundColor="{DynamicResource BackgroundColor}">
         <VerticalStackLayout
             VerticalOptions="Center">
@@ -26,6 +26,6 @@
             
             </GraphicsView>
         </VerticalStackLayout>
-    </ScrollView>
+    </VerticalStackLayout>
 
 </ContentPage>
