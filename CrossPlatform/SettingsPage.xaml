@@ -3,11 +3,52 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:CrossPlatform.Drawables"
              x:Class="CrossPlatform.SettingsPage">
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius"
+                Value="0"/>
+            <Setter Property="BorderColor"
+                Value="{DynamicResource TextColor}"/>
+            <Setter Property="BorderWidth"
+                Value="3"/>
+            <Setter Property="TextColor"
+                Value="{DynamicResource TextColor}"/>
+            <Setter Property="WidthRequest"
+                Value="100"/>
+            <Setter Property="FontFamily"
+                Value="dpcomic"/>
+        </Style>
+    </ContentPage.Resources>
+    
     <ScrollView
         BackgroundColor="{DynamicResource BackgroundColor}">
         <VerticalStackLayout
             VerticalOptions="Center">
-            <Button></Button>
+            
+            <HorizontalStackLayout
+                HorizontalOptions="Center">
+                <Label Text="Dark Mode"
+                       TextColor="{DynamicResource TextColor}"
+                       Padding="10"/>
+                <Switch
+                    x:Name="DarkModeToggle"
+                    IsToggled="False"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="Center">
+                <Label Text="Use Custom Ball Image?"
+                       TextColor="{DynamicResource TextColor}"
+                       Padding="10"
+                       Margin="10"/>
+                <Switch
+                    x:Name="CustomBallToggle"
+                    IsToggled="False"/>
+                <Button
+                    x:Name="UploadImageButton"
+                    Text="Upload Image"
+                    Pressed="UploadImageButton_Pressed"
+                    Margin="10"/>
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 

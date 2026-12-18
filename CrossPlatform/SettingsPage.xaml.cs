@@ -6,4 +6,9 @@ public partial class SettingsPage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void UploadImageButton_Pressed(object sender, EventArgs e)
+    {
+
+    }
 }
