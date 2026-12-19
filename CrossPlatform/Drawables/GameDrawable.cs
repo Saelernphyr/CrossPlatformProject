@@ -10,38 +10,39 @@ namespace CrossPlatform.Drawables
             {
                 {"Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Normal","Normal","Double","Double","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Power","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",},
 
                 {"Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Stone","Stone","Normal","Normal","Stone","Stone",
+                "Stone","Stone","Double","Double","Stone","Stone",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Double","Double","Power","Normal","Double","Double",
                 "Normal","Normal","Stone","Stone","Normal","Normal",},
 
                 {"Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
-                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Double","Double","Double","Double","Double","Double",
                 "Normal","Normal","Stone","Stone","Normal","Normal",
-                "Normal","Stone","Normal","Normal","Stone","Normal",
+                "Double","Stone","Normal","Power","Stone","\"Double\"",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Normal","Normal","Normal","Normal","Normal",
-                "Normal","Stone","Normal","Normal","Stone","Normal",}
+                "Double","Double","Double","Double","Double","Double",
+                "Double","Stone","Double","Double","Stone","Double",}
             };
         public static string gameState = "Start";
         public static float paddlePosition = 125;
         public static int paddleVelocity = 0;
-        int ballPositionX = 150;
-        int ballPositionY = 540;
-        int ballVelocityX = 1;
-        int ballVelocityY = -1;
+        int currentLevel = 0;
+        int[] ballPositionX = { 150 };
+        int[] ballPositionY = { 540 };
+        int[] ballVelocityX = { 1 };
+        int[] ballVelocityY = { -1 };
         public static bool powerUpsEnabled = true;
         public static bool customBallEnabled = false;
         RectF[] brickReferences = new RectF[48];
@@ -59,10 +60,11 @@ namespace CrossPlatform.Drawables
         {
             var brickDrawX = 0;
             var brickDrawY = 0;
+            var colorTemp = Colors.White;
             for (var i = 0; i < levelLayout.GetLength(1); i++)
             {
 
-                switch (levelLayout[0, i])
+                switch (levelLayout[currentLevel, i])
                 {
                     case "Blank":
                         if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; }
@@ -74,14 +76,18 @@ namespace CrossPlatform.Drawables
                         switch (brickDrawY)
                         {
                             default: canvas.FillColor = Colors.White; break;
-                            case 50: canvas.FillColor = Colors.Red; break;
-                            case 75: canvas.FillColor = Colors.Orange; break;
-                            case 100: canvas.FillColor = Colors.Green; break;
-                            case 125: canvas.FillColor = Colors.Blue; break;
-                            case 150: canvas.FillColor = Colors.Purple; break;
-                            case 175: canvas.FillColor = Colors.Cyan; break;
+                            case 50: canvas.FillColor = Colors.Red; colorTemp = Colors.Red; break;
+                            case 75: canvas.FillColor = Colors.Orange; colorTemp = Colors.Orange; break;
+                            case 100: canvas.FillColor = Colors.Green; colorTemp = Colors.Green; break;
+                            case 125: canvas.FillColor = Colors.Blue; colorTemp = Colors.Blue; break;
+                            case 150: canvas.FillColor = Colors.Purple; colorTemp = Colors.Purple; break;
+                            case 175: canvas.FillColor = Colors.Cyan; colorTemp = Colors.Cyan; break;
                         }
-
+                        if (levelLayout[currentLevel, i] == "Double")
+                        {
+                            canvas.FillColor = colorTemp.AddLuminosity(-0.2f);
+                        }
+                        
                         brickReferences[i] = new RectF(brickDrawX, brickDrawY, 50, 25);
                         canvas.FillRectangle(brickReferences[i]);
                         brickDrawX += 50;
