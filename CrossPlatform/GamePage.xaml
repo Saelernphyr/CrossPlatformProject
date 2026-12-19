@@ -2,7 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:CrossPlatform.Drawables"
-             x:Class="CrossPlatform.GamePage">
+             x:Class="CrossPlatform.GamePage"
+             Shell.NavBarIsVisible="False">
     <ContentPage.Resources>
         <drawables:GameDrawable x:Key="gameDrawable"/>
     </ContentPage.Resources>
@@ -26,6 +27,10 @@
             
             </GraphicsView>
         </VerticalStackLayout>
+        <Button
+            x:Name="BackButton"
+            Text="Back"
+            Pressed="BackButton_Pressed"/>
     </VerticalStackLayout>
 
 </ContentPage>

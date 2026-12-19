@@ -4,22 +4,8 @@
              x:Class="CrossPlatform.MainPage"
              Shell.NavBarIsVisible="False">
 
-    <ContentPage.Resources>
-        <Style TargetType="Button">
-            <Setter Property="CornerRadius"
-                    Value="0"/>
-            <Setter Property="BorderColor"
-                    Value="{DynamicResource TextColor}"/>
-            <Setter Property="BorderWidth"
-                    Value="3"/>
-            <Setter Property="TextColor"
-                    Value="{DynamicResource TextColor}"/>
-            <Setter Property="WidthRequest"
-                    Value="300"/>
-            <Setter Property="FontFamily"
-                    Value="dpcomic"/>
-        </Style>
-    </ContentPage.Resources>
+
+  
 
     <ScrollView
         BackgroundColor="{DynamicResource BackgroundColor}">

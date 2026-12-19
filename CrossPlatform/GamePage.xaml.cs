@@ -15,8 +15,17 @@ namespace CrossPlatform
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
 			timer.Start();
 		}
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            bool darkMode = Preferences.Default.Get("DarkMode", false);
+            if (darkMode)
+            {
+                Resources.MergedDictionaries.Add(new DarkTheme());
+            }
+        }
 
-		public void nextFrame(object source, ElapsedEventArgs e)
+        public void nextFrame(object source, ElapsedEventArgs e)
 		{
 			var graphicsView = this.GameDisplay;
 			graphicsView.Invalidate();
@@ -38,6 +47,11 @@ namespace CrossPlatform
 					GameDrawable.paddlePosition = currentPosition.X - 25;
 				}
 			}
+        }
+
+        private async void BackButton_Pressed(object sender, EventArgs e)
+        {
+			await Shell.Current.GoToAsync("main");
         }
     }
 }

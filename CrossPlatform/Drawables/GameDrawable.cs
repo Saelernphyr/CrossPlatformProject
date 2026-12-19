@@ -42,6 +42,8 @@ namespace CrossPlatform.Drawables
         int ballPositionY = 540;
         int ballVelocityX = 1;
         int ballVelocityY = -1;
+        public static bool powerUpsEnabled = true;
+        public static bool customBallEnabled = false;
         RectF[] brickReferences = new RectF[48];
         public void Draw(ICanvas canvas, RectF DrawableRect)
         {

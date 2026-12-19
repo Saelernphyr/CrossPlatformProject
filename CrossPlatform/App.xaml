@@ -8,10 +8,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <local:LightTheme/>
             </ResourceDictionary.MergedDictionaries>
-
-            <Color x:Key="BackgroundColor">white</Color>
-            <Color x:Key="TextColor">black</Color>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

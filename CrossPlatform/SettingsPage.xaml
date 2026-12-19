@@ -2,23 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:CrossPlatform.Drawables"
-             x:Class="CrossPlatform.SettingsPage">
-    <ContentPage.Resources>
-        <Style TargetType="Button">
-            <Setter Property="CornerRadius"
-                Value="0"/>
-            <Setter Property="BorderColor"
-                Value="{DynamicResource TextColor}"/>
-            <Setter Property="BorderWidth"
-                Value="3"/>
-            <Setter Property="TextColor"
-                Value="{DynamicResource TextColor}"/>
-            <Setter Property="WidthRequest"
-                Value="100"/>
-            <Setter Property="FontFamily"
-                Value="dpcomic"/>
-        </Style>
-    </ContentPage.Resources>
+             x:Class="CrossPlatform.SettingsPage"
+             Shell.NavBarIsVisible="False">
+
     
     <ScrollView
         BackgroundColor="{DynamicResource BackgroundColor}">
@@ -32,7 +18,7 @@
                        Padding="10"/>
                 <Switch
                     x:Name="DarkModeToggle"
-                    IsToggled="False"/>
+                    />
             </HorizontalStackLayout>
             <HorizontalStackLayout
                 HorizontalOptions="Center">
@@ -42,14 +28,34 @@
                        Margin="10"/>
                 <Switch
                     x:Name="CustomBallToggle"
-                    IsToggled="False"/>
+                    />
                 <Button
                     x:Name="UploadImageButton"
                     Text="Upload Image"
                     Pressed="UploadImageButton_Pressed"
                     Margin="10"/>
             </HorizontalStackLayout>
+            <HorizontalStackLayout
+                HorizontalOptions="Center">
+                <Label
+                    Text="Enable Power ups"
+                    TextColor="{DynamicResource TextColor}"
+                    Padding="10"/>
+                <Switch
+                    x:Name="PowerUpSwitch"/>
+            </HorizontalStackLayout>
+            <Button
+               x:Name="SaveButton"
+               Text="Save Settings"
+               Pressed="SaveButton_Pressed"/>
+            <Button
+                x:Name="BackButton"
+                Text="Back"
+                Pressed="BackButton_Pressed"
+                Padding="10"/>
         </VerticalStackLayout>
+
+        
     </ScrollView>
 
 </ContentPage>
