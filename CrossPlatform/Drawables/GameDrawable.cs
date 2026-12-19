@@ -38,13 +38,14 @@ namespace CrossPlatform.Drawables
         public static string gameState = "Start";
         public static float paddlePosition = 125;
         public static int paddleVelocity = 0;
-        int currentLevel = 0;
+        public static int currentLevel = 0;
+        public static Microsoft.Maui.Graphics.IImage? ballImage;
         int[] ballPositionX = { 150 };
         int[] ballPositionY = { 540 };
         int[] ballVelocityX = { 1 };
         int[] ballVelocityY = { -1 };
-        public static bool powerUpsEnabled = true;
-        public static bool customBallEnabled = false;
+        public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps",true);
+        public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage",false);
         RectF[] brickReferences = new RectF[48];
         public void Draw(ICanvas canvas, RectF DrawableRect)
         {

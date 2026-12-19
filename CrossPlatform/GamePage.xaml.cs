@@ -1,6 +1,10 @@
 using CrossPlatform.Drawables;
 using System.Timers;
-
+#if WINDOWS
+using Microsoft.Maui.Graphics.Win2D;
+#else
+using Microsoft.Maui.Graphics.Platform;
+#endif
 namespace CrossPlatform
 {
 
@@ -15,15 +19,32 @@ namespace CrossPlatform
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
 			timer.Start();
 		}
-        protected override void OnAppearing()
-        {
-            base.OnAppearing();
-            bool darkMode = Preferences.Default.Get("DarkMode", false);
-            if (darkMode)
-            {
-                Resources.MergedDictionaries.Add(new DarkTheme());
-            }
-        }
+		protected override void OnAppearing()
+		{
+			base.OnAppearing();
+			bool darkMode = Preferences.Default.Get("DarkMode", false);
+			if (darkMode)
+			{
+				Resources.MergedDictionaries.Add(new DarkTheme());
+			}
+
+			GameDrawable.gameState = "Start";
+			GameDrawable.currentLevel = 0;
+
+
+			string filePath = Path.Combine(FileSystem.AppDataDirectory, "ballImage.png");
+			if (!File.Exists(filePath))
+			{
+				return;
+			}
+			using FileStream stream = File.OpenRead(filePath);
+#if WINDOWS
+			var loadingService = new W2DImageLoadingService();
+			GameDrawable.ballImage = loadingService.FromStream(stream);
+#else
+			GameDrawable.ballImage = PlatformImage.FromStream(stream);
+#endif
+		}
 
         public void nextFrame(object source, ElapsedEventArgs e)
 		{
