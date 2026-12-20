@@ -30,9 +30,10 @@ namespace CrossPlatform
 
 			GameDrawable.gameState = "Start";
 			GameDrawable.currentLevel = 0;
+			
 
 
-			string filePath = Path.Combine(FileSystem.AppDataDirectory, "ballImage.png");
+            string filePath = Path.Combine(FileSystem.AppDataDirectory, "ballImage.png");
 			if (!File.Exists(filePath))
 			{
                 using Stream sourceStream = await FileSystem.Current.OpenAppPackageFileAsync("ball_image.png");

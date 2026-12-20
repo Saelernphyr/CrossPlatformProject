@@ -5,8 +5,7 @@ namespace CrossPlatform.Drawables
 {
     public class GameDrawable : IDrawable
     {
-        public static string[,] levelLayout =
-            {
+        public static string[,] levelLayout = {
                 {"Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Normal","Normal","Double","Double","Normal","Normal",
@@ -29,7 +28,36 @@ namespace CrossPlatform.Drawables
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Double","Double","Double","Double","Double","Double",
                 "Normal","Normal","Stone","Stone","Normal","Normal",
-                "Double","Stone","Normal","Power","Stone","\"Double\"",
+                "Double","Stone","Normal","Power","Stone","Double",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Double","Double","Double","Double","Double","Double",
+                "Double","Stone","Double","Double","Stone","Double",}
+            };
+
+        public static string[,] levelLayoutBackUp = {
+                {"Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Normal","Normal","Double","Double","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Power","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",},
+
+                {"Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Stone","Stone","Double","Double","Stone","Stone",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Normal","Normal","Normal","Normal","Normal","Normal",
+                "Double","Double","Power","Normal","Double","Double",
+                "Normal","Normal","Stone","Stone","Normal","Normal",},
+
+                {"Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Blank","Blank","Blank","Blank","Blank", "Blank",
+                "Double","Double","Double","Double","Double","Double",
+                "Normal","Normal","Stone","Stone","Normal","Normal",
+                "Double","Stone","Normal","Power","Stone","Double",
                 "Normal","Normal","Normal","Normal","Normal","Normal",
                 "Double","Double","Double","Double","Double","Double",
                 "Double","Stone","Double","Double","Stone","Double",}
@@ -40,13 +68,15 @@ namespace CrossPlatform.Drawables
         public static int currentLevel = 0;
         public static int Score = 0;
         public static Microsoft.Maui.Graphics.IImage? ballImage;
+        float powerUpPositionX = 800;
+        float powerUpPositionY = 800;
         int ballAmount = 1;
         List<int> ballPositionX = new List<int> { 150 };
         List<int> ballPositionY = new List<int> { 540 };
         List<int> ballVelocityX = new List<int> { 1 };
         List<int> ballVelocityY = new List<int> { -5 };
-        public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps",true);
-        public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage",false);
+        public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps", true);
+        public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage", false);
         RectF[] brickReferences = new RectF[48];
         public void Draw(ICanvas canvas, RectF DrawableRect)
         {
@@ -71,7 +101,9 @@ namespace CrossPlatform.Drawables
                     case "Blank":
                         if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; }
                         brickDrawX += 50;
+                        brickReferences[i] = new RectF(0, 0, 0, 0);
                         break;
+
                     default:
                         if (brickDrawX == 300) { brickDrawX = 0; brickDrawY += 25; }
 
@@ -89,7 +121,7 @@ namespace CrossPlatform.Drawables
                         {
                             canvas.FillColor = colorTemp.AddLuminosity(-0.2f);
                         }
-                        
+
                         brickReferences[i] = new RectF(brickDrawX, brickDrawY, 50, 25);
                         canvas.FillRectangle(brickReferences[i]);
                         brickDrawX += 50;
@@ -98,62 +130,66 @@ namespace CrossPlatform.Drawables
             }
 
             canvas.FillColor = Colors.Grey;
-            canvas.FillRectangle(paddlePosition, 600, 50, 15);
+            canvas.FillRectangle(paddlePosition, 600, 50, 10);
 
             for (int i = 0; i < ballAmount; i++)
             {
-                if (ballPositionX[i]-15 <= DrawableRect.Left ||
-                    ballPositionX[i]+15 >= DrawableRect.Right )
+                if (ballPositionX[i] - 10 <= DrawableRect.Left ||
+                    ballPositionX[i] + 10 >= DrawableRect.Right)
                 {
                     ballVelocityX[i] = ballVelocityX[i] * -1;
                 }
-                if (ballPositionY[i] - 15 <= DrawableRect.Top)
+                if (ballPositionY[i] - 10 <= DrawableRect.Top)
                 {
                     ballVelocityY[i] = ballVelocityY[i] * -1;
                 }
-                if (ballPositionY[i] +15 >= DrawableRect.Bottom)
+                if (ballPositionY[i] + 10 >= DrawableRect.Bottom)
                 {
                     gameState = "Fail";
                 }
 
                 for (var j = 0; j < levelLayout.GetLength(1); j++)
                 {
-                    if (ballPositionX[i] - 15 == brickReferences[j].Left  &&
+                    if (ballPositionX[i] - 10 == brickReferences[j].Left &&
                         ballPositionY[i] <= brickReferences[j].Bottom &&
                         ballPositionY[i] >= brickReferences[j].Top)
                     {
                         ballVelocityX[i] = ballVelocityX[i] * -1;
+                        brickBreak(brickReferences[j], j);
                     }
-                    else if (ballPositionX[i] + 15 == brickReferences[j].Right &&
+                    else if (ballPositionX[i] + 10 == brickReferences[j].Right &&
                         ballPositionY[i] <= brickReferences[j].Bottom &&
                         ballPositionY[i] >= brickReferences[j].Top)
                     {
                         ballVelocityX[i] = ballVelocityX[i] * -1;
+                        brickBreak(brickReferences[j], j);
                     }
-                    else if (ballPositionY[i] - 15 == brickReferences[j].Bottom &&
+                    else if (ballPositionY[i] - 10 == brickReferences[j].Bottom &&
                         ballPositionX[i] <= brickReferences[j].Right &&
                         ballPositionX[i] >= brickReferences[j].Left)
                     {
                         ballVelocityY[i] = ballVelocityY[i] * -1;
-                        
+                        brickBreak(brickReferences[j], j);
+
                     }
-                    else if (ballPositionY[i] + 15 == brickReferences[j].Top &&
+                    else if (ballPositionY[i] + 10 == brickReferences[j].Top &&
                         ballPositionX[i] <= brickReferences[j].Right &&
                         ballPositionX[i] >= brickReferences[j].Left)
                     {
                         ballVelocityY[i] = ballVelocityY[i] * -1;
+                        brickBreak(brickReferences[j], j);
                     }
                 }
 
-                if ((ballPositionY[i] + 15 >= 600 &&
-                    ballPositionY[i] +15 <= 605) &&
+                if ((ballPositionY[i] + 10 >= 600 &&
+                    ballPositionY[i] + 10 <= 605) &&
                     ballPositionX[i] >= paddlePosition &&
-                    ballPositionX[i] <= paddlePosition+50)
+                    ballPositionX[i] <= paddlePosition + 50)
                 {
                     ballVelocityY[i] = -5;
                     ballVelocityX[i] += paddleVelocity;
                 }
-                
+
 
 
                 ballPositionX[i] += ballVelocityX[i];
@@ -161,14 +197,14 @@ namespace CrossPlatform.Drawables
                 if (customBallEnabled)
                 {
                     PathF path = new PathF();
-                    path.AppendCircle(ballPositionX[i], ballPositionY[i], 15);
+                    path.AppendCircle(ballPositionX[i], ballPositionY[i], 10);
                     canvas.ClipPath(path);
-                    canvas.DrawImage(ballImage, ballPositionX[i] - 15, ballPositionY[i] - 15, 30, 30);
+                    canvas.DrawImage(ballImage, ballPositionX[i] - 10, ballPositionY[i] - 10, 20, 20);
                 }
                 else
                 {
                     canvas.FillColor = Colors.Bisque;
-                    canvas.FillCircle(ballPositionX[i], ballPositionY[i], 15);
+                    canvas.FillCircle(ballPositionX[i], ballPositionY[i], 10);
                 }
             }
         }
@@ -178,6 +214,48 @@ namespace CrossPlatform.Drawables
             canvas.Font = new Microsoft.Maui.Graphics.Font("dpcomic");
             canvas.FontColor = Colors.White;
             canvas.DrawString("Click to begin game", 150, 250, HorizontalAlignment.Center);
+            
+        }
+
+        private void brickBreak(RectF brick, int index)
+        {
+            switch(levelLayout[currentLevel, index])
+            {
+                default: break;
+                case "Power":
+                    powerUpPositionX = brick.X + 25;
+                    powerUpPositionY = brick.Y - 12;
+                    levelLayout[currentLevel, index] = "Blank";
+                    Score += 100;
+                    WinCheck();
+                    break;
+                case "Normal":
+                    levelLayout[currentLevel, index] = "Blank";
+                    Score += 100;
+                    WinCheck();
+                    break;
+                case "Double":
+                    levelLayout[currentLevel, index] = "Normal";
+                    Score += 100;
+                    break;
+                
+
+            }
+        }
+        private void WinCheck()
+        {
+            bool isWon = true;
+            for (var i = 0; i < levelLayout.GetLength(1); i++)
+            {
+                if (levelLayout[currentLevel, i] != "Blank")
+                {
+                    isWon = false;
+                }
+            }
+            if (isWon)
+            {
+                gameState = "NextLevel";
+            }
         }
     }
 }
