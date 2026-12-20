@@ -12,12 +12,7 @@
         BackgroundColor="{DynamicResource BackgroundColor}">
         <VerticalStackLayout
             VerticalOptions="Center">
-            <Label
-                Text="Score: "
-                HorizontalOptions="Center"
-                FontFamily="dpcomic"
-                TextColor="{DynamicResource TextColor}"
-                />
+            
             <GraphicsView
                 x:Name="GameDisplay"
                 Drawable="{StaticResource gameDrawable}"

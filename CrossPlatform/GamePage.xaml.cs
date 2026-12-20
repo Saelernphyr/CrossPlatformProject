@@ -14,7 +14,6 @@ namespace CrossPlatform
 		{
 			InitializeComponent();
 
-			
 			var timer = new System.Timers.Timer(20);
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
 			timer.Start();
@@ -30,7 +29,6 @@ namespace CrossPlatform
 
 			GameDrawable.gameState = "Start";
 			GameDrawable.currentLevel = 0;
-			
 
 
             string filePath = Path.Combine(FileSystem.AppDataDirectory, "ballImage.png");
@@ -52,6 +50,7 @@ namespace CrossPlatform
 		{
 			var graphicsView = this.GameDisplay;
 			graphicsView.Invalidate();
+			
 		}
 
         private void GameDisplay_StartInteraction(object sender, TouchEventArgs e)
@@ -68,6 +67,7 @@ namespace CrossPlatform
 				{
 					GameDrawable.paddleVelocity = ((int)(GameDrawable.paddlePosition - currentPosition.X) /5);
 					GameDrawable.paddlePosition = currentPosition.X - 25;
+					
 				}
 			}
         }

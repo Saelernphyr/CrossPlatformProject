@@ -5,6 +5,7 @@ namespace CrossPlatform.Drawables
 {
     public class GameDrawable : IDrawable
     {
+        
         public static string[,] levelLayout = {
                 {"Blank","Blank","Blank","Blank","Blank", "Blank",
                 "Blank","Blank","Blank","Blank","Blank", "Blank",
@@ -69,12 +70,12 @@ namespace CrossPlatform.Drawables
         public static int Score = 0;
         public static Microsoft.Maui.Graphics.IImage? ballImage;
         float powerUpPositionX = 800;
-        float powerUpPositionY = 800;
+        float powerUpPositionY = 150;
         int ballAmount = 1;
-        List<int> ballPositionX = new List<int> { 150 };
-        List<int> ballPositionY = new List<int> { 540 };
-        List<int> ballVelocityX = new List<int> { 1 };
-        List<int> ballVelocityY = new List<int> { -5 };
+        List<int> ballPositionX = new List<int> { 150, 150, 150 };
+        List<int> ballPositionY = new List<int> { 540, 540, 540 };
+        List<int> ballVelocityX = new List<int> { -1, 1, -1 };
+        List<int> ballVelocityY = new List<int> { -5, -5, -2 };
         public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps", true);
         public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage", false);
         RectF[] brickReferences = new RectF[48];
@@ -90,6 +91,7 @@ namespace CrossPlatform.Drawables
 
         private void drawGame(ICanvas canvas, RectF DrawableRect)
         {
+            
             var brickDrawX = 0;
             var brickDrawY = 0;
             var colorTemp = Colors.White;
@@ -131,8 +133,19 @@ namespace CrossPlatform.Drawables
 
             canvas.FillColor = Colors.Grey;
             canvas.FillRectangle(paddlePosition, 600, 50, 10);
+            if (powerUpsEnabled)
+            {
+                powerUpPositionY += 2;
+                canvas.FillColor = Colors.Cyan;
+                canvas.FillCircle(powerUpPositionX, powerUpPositionY, 10);
+                if (powerUpPositionY == 600 && powerUpPositionX > paddlePosition && powerUpPositionX < paddlePosition + 50)
+                {
+                    powerUpPositionY = 800;
+                    ballAmount = 3;
+                }
+            }
 
-            for (int i = 0; i < ballAmount; i++)
+            for (int i = ballAmount-1; i >= 0; i--)
             {
                 if (ballPositionX[i] - 10 <= DrawableRect.Left ||
                     ballPositionX[i] + 10 >= DrawableRect.Right)
@@ -145,8 +158,21 @@ namespace CrossPlatform.Drawables
                 }
                 if (ballPositionY[i] + 10 >= DrawableRect.Bottom)
                 {
-                    gameState = "Fail";
+                    if (ballAmount == 1)
+                    {
+                        gameState = "Fail";
+                    }
+                    else
+                    {
+                        ballAmount--;
+                        ballPositionX.RemoveAt(i);
+                        ballPositionY.RemoveAt(i);
+                        ballVelocityX.RemoveAt(i);
+                        ballVelocityY.RemoveAt(i);
+                        return;
+                    }
                 }
+
 
                 for (var j = 0; j < levelLayout.GetLength(1); j++)
                 {
@@ -187,6 +213,14 @@ namespace CrossPlatform.Drawables
                     ballPositionX[i] <= paddlePosition + 50)
                 {
                     ballVelocityY[i] = -5;
+                    if (paddleVelocity > 3)
+                    {
+                        paddleVelocity = 3;
+                    }
+                    else if (paddleVelocity < -3)
+                    {
+                        paddleVelocity = -3;
+                    }
                     ballVelocityX[i] += paddleVelocity;
                 }
 
@@ -196,17 +230,23 @@ namespace CrossPlatform.Drawables
                 ballPositionY[i] += ballVelocityY[i];
                 if (customBallEnabled)
                 {
+                    canvas.SaveState();
                     PathF path = new PathF();
                     path.AppendCircle(ballPositionX[i], ballPositionY[i], 10);
                     canvas.ClipPath(path);
                     canvas.DrawImage(ballImage, ballPositionX[i] - 10, ballPositionY[i] - 10, 20, 20);
+                    canvas.RestoreState();
                 }
                 else
                 {
                     canvas.FillColor = Colors.Bisque;
                     canvas.FillCircle(ballPositionX[i], ballPositionY[i], 10);
                 }
+
+                
             }
+
+            
         }
 
         private void drawStart(ICanvas canvas, RectF DrawableRect)
