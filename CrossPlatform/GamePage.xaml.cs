@@ -19,7 +19,7 @@ namespace CrossPlatform
 			timer.Elapsed += new System.Timers.ElapsedEventHandler(nextFrame);
 			timer.Start();
 		}
-		protected override void OnAppearing()
+		protected async override void OnAppearing()
 		{
 			base.OnAppearing();
 			bool darkMode = Preferences.Default.Get("DarkMode", false);
@@ -35,8 +35,9 @@ namespace CrossPlatform
 			string filePath = Path.Combine(FileSystem.AppDataDirectory, "ballImage.png");
 			if (!File.Exists(filePath))
 			{
-				return;
-			}
+                using Stream sourceStream = await FileSystem.Current.OpenAppPackageFileAsync("ball_image.png");
+				await sourceStream.CopyToAsync(File.Create(filePath));
+            }
 			using FileStream stream = File.OpenRead(filePath);
 #if WINDOWS
 			var loadingService = new W2DImageLoadingService();

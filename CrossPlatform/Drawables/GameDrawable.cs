@@ -1,5 +1,4 @@
-﻿using Microsoft.Maui.Graphics.Platform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 namespace CrossPlatform.Drawables
@@ -40,10 +39,11 @@ namespace CrossPlatform.Drawables
         public static int paddleVelocity = 0;
         public static int currentLevel = 0;
         public static Microsoft.Maui.Graphics.IImage? ballImage;
-        int[] ballPositionX = { 150 };
-        int[] ballPositionY = { 540 };
-        int[] ballVelocityX = { 1 };
-        int[] ballVelocityY = { -1 };
+        int ballAmount = 1;
+        List<int> ballPositionX = new List<int> { 150 };
+        List<int> ballPositionY = new List<int> { 540 };
+        List<int> ballVelocityX = new List<int> { 1 };
+        List<int> ballVelocityY = new List<int> { -1 };
         public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps",true);
         public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage",false);
         RectF[] brickReferences = new RectF[48];
@@ -99,7 +99,19 @@ namespace CrossPlatform.Drawables
             canvas.FillColor = Colors.Grey;
             canvas.FillRectangle(paddlePosition, 600, 50, 15);
 
-            
+            for (int i =0; i < ballAmount)
+            if (customBallEnabled)
+            {
+                PathF path = new PathF();
+                path.AppendCircle(ballPositionX[0], ballPositionY[0], 15);
+                canvas.ClipPath(path);
+                canvas.DrawImage(ballImage, ballPositionX[0] - 20, ballPositionY[0] - 20, 30, 30);
+            }
+            else
+            {
+                canvas.FillColor= Colors.Bisque;
+                canvas.FillCircle(ballPositionX[0], ballPositionY[0], 15);
+            }
         }
 
         private void drawStart(ICanvas canvas, RectF DrawableRect)
