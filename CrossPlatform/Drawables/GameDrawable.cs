@@ -38,6 +38,7 @@ namespace CrossPlatform.Drawables
         public static float paddlePosition = 125;
         public static int paddleVelocity = 0;
         public static int currentLevel = 0;
+        public static int Score = 0;
         public static Microsoft.Maui.Graphics.IImage? ballImage;
         int ballAmount = 1;
         List<int> ballPositionX = new List<int> { 150 };
@@ -99,18 +100,36 @@ namespace CrossPlatform.Drawables
             canvas.FillColor = Colors.Grey;
             canvas.FillRectangle(paddlePosition, 600, 50, 15);
 
-            for (int i =0; i < ballAmount)
-            if (customBallEnabled)
+            for (int i = 0; i < ballAmount; i++)
             {
-                PathF path = new PathF();
-                path.AppendCircle(ballPositionX[0], ballPositionY[0], 15);
-                canvas.ClipPath(path);
-                canvas.DrawImage(ballImage, ballPositionX[0] - 20, ballPositionY[0] - 20, 30, 30);
-            }
-            else
-            {
-                canvas.FillColor= Colors.Bisque;
-                canvas.FillCircle(ballPositionX[0], ballPositionY[0], 15);
+                if (ballPositionX[i]-15 <= DrawableRect.Left ||
+                    ballPositionX[i]+15 >= DrawableRect.Right )
+                {
+                    ballVelocityX[i] = ballVelocityX[i] * -1;
+                }
+                if (ballPositionY[i] - 15 <= DrawableRect.Top)
+                {
+                    ballVelocityY[i] = ballVelocityY[i] * -1;
+                }
+                if (ballPositionY[i] +15 >= DrawableRect.Bottom)
+                {
+                    gameState = "Fail";
+                }
+
+                ballPositionX[i] += ballVelocityX[i];
+                ballPositionY[i] += ballVelocityY[i];
+                if (customBallEnabled)
+                {
+                    PathF path = new PathF();
+                    path.AppendCircle(ballPositionX[i], ballPositionY[i], 15);
+                    canvas.ClipPath(path);
+                    canvas.DrawImage(ballImage, ballPositionX[i] - 15, ballPositionY[i] - 15, 30, 30);
+                }
+                else
+                {
+                    canvas.FillColor = Colors.Bisque;
+                    canvas.FillCircle(ballPositionX[i], ballPositionY[i], 15);
+                }
             }
         }
 
