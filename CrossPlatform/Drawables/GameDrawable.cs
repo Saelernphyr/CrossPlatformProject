@@ -44,7 +44,7 @@ namespace CrossPlatform.Drawables
         List<int> ballPositionX = new List<int> { 150 };
         List<int> ballPositionY = new List<int> { 540 };
         List<int> ballVelocityX = new List<int> { 1 };
-        List<int> ballVelocityY = new List<int> { -1 };
+        List<int> ballVelocityY = new List<int> { -5 };
         public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps",true);
         public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage",false);
         RectF[] brickReferences = new RectF[48];
@@ -115,6 +115,46 @@ namespace CrossPlatform.Drawables
                 {
                     gameState = "Fail";
                 }
+
+                for (var j = 0; j < levelLayout.GetLength(1); j++)
+                {
+                    if (ballPositionX[i] - 15 == brickReferences[j].Left  &&
+                        ballPositionY[i] <= brickReferences[j].Bottom &&
+                        ballPositionY[i] >= brickReferences[j].Top)
+                    {
+                        ballVelocityX[i] = ballVelocityX[i] * -1;
+                    }
+                    else if (ballPositionX[i] + 15 == brickReferences[j].Right &&
+                        ballPositionY[i] <= brickReferences[j].Bottom &&
+                        ballPositionY[i] >= brickReferences[j].Top)
+                    {
+                        ballVelocityX[i] = ballVelocityX[i] * -1;
+                    }
+                    else if (ballPositionY[i] - 15 == brickReferences[j].Bottom &&
+                        ballPositionX[i] <= brickReferences[j].Right &&
+                        ballPositionX[i] >= brickReferences[j].Left)
+                    {
+                        ballVelocityY[i] = ballVelocityY[i] * -1;
+                        
+                    }
+                    else if (ballPositionY[i] + 15 == brickReferences[j].Top &&
+                        ballPositionX[i] <= brickReferences[j].Right &&
+                        ballPositionX[i] >= brickReferences[j].Left)
+                    {
+                        ballVelocityY[i] = ballVelocityY[i] * -1;
+                    }
+                }
+
+                if ((ballPositionY[i] + 15 >= 600 &&
+                    ballPositionY[i] +15 <= 605) &&
+                    ballPositionX[i] >= paddlePosition &&
+                    ballPositionX[i] <= paddlePosition+50)
+                {
+                    ballVelocityY[i] = -5;
+                    ballVelocityX[i] += paddleVelocity;
+                }
+                
+
 
                 ballPositionX[i] += ballVelocityX[i];
                 ballPositionY[i] += ballVelocityY[i];

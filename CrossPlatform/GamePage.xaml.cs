@@ -65,7 +65,7 @@ namespace CrossPlatform
 				PointF currentPosition = e.Touches[0];
 				if (currentPosition.X - 25 > 0 && currentPosition.X - 25 < 250)
 				{
-					GameDrawable.paddleVelocity = (int)(GameDrawable.paddlePosition - currentPosition.X);
+					GameDrawable.paddleVelocity = ((int)(GameDrawable.paddlePosition - currentPosition.X) /5);
 					GameDrawable.paddlePosition = currentPosition.X - 25;
 				}
 			}
