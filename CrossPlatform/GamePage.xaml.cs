@@ -56,6 +56,19 @@ namespace CrossPlatform
         private void GameDisplay_StartInteraction(object sender, TouchEventArgs e)
         {
 			if (GameDrawable.gameState == "Start") { GameDrawable.gameState = "Game"; }
+			if (GameDrawable.gameState == "NextStage") 
+			{
+				GameDrawable.gameState = "Game";
+                GameDrawable.currentLevel++;
+                ResetGame();
+            }
+			if (GameDrawable.gameState == "Win" || GameDrawable.gameState == "Fail")
+			{
+				GameDrawable.gameState = "Start";
+				GameDrawable.currentLevel = 0;
+				ResetGame();
+				GameDrawable.Score = 0;
+			}
         }
 
         private void GameDisplay_DragInteraction(object sender, TouchEventArgs e)
@@ -65,7 +78,7 @@ namespace CrossPlatform
 				PointF currentPosition = e.Touches[0];
 				if (currentPosition.X - 25 > 0 && currentPosition.X - 25 < 250)
 				{
-					GameDrawable.paddleVelocity = ((int)(GameDrawable.paddlePosition - currentPosition.X) /5);
+					GameDrawable.paddleVelocity = ((int)(GameDrawable.paddlePosition - currentPosition.X) /10);
 					GameDrawable.paddlePosition = currentPosition.X - 25;
 					
 				}
@@ -75,6 +88,17 @@ namespace CrossPlatform
         private async void BackButton_Pressed(object sender, EventArgs e)
         {
 			await Shell.Current.GoToAsync("main");
+        }
+
+		private void ResetGame()
+		{
+            
+            GameDrawable.ballPositionX = new List<int> { 150, 150, 150 };
+            GameDrawable.ballPositionY = new List<int> { 540, 540, 540 };
+            GameDrawable.ballVelocityX = new List<int> { -1, 1, -1 };
+            GameDrawable.ballVelocityY = new List<int> { -5, -5, -2 };
+            GameDrawable.ballAmount = 1;
+            Array.Copy(GameDrawable.levelLayoutBackUp, GameDrawable.levelLayout, GameDrawable.levelLayout.Length);
         }
     }
 }

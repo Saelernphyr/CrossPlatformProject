@@ -71,11 +71,11 @@ namespace CrossPlatform.Drawables
         public static Microsoft.Maui.Graphics.IImage? ballImage;
         float powerUpPositionX = 800;
         float powerUpPositionY = 150;
-        int ballAmount = 1;
-        List<int> ballPositionX = new List<int> { 150, 150, 150 };
-        List<int> ballPositionY = new List<int> { 540, 540, 540 };
-        List<int> ballVelocityX = new List<int> { -1, 1, -1 };
-        List<int> ballVelocityY = new List<int> { -5, -5, -2 };
+        public static int ballAmount = 1;
+        public static List<int> ballPositionX = new List<int> { 150, 150, 150 };
+        public static List<int> ballPositionY = new List<int> { 540, 540, 540 };
+        public static List<int> ballVelocityX = new List<int> { -1, 1, -1 };
+        public static List<int> ballVelocityY = new List<int> { -5, -5, -2 };
         public static bool powerUpsEnabled = Preferences.Default.Get("PowerUps", true);
         public static bool customBallEnabled = Preferences.Default.Get("CustomBallImage", false);
         RectF[] brickReferences = new RectF[48];
@@ -86,6 +86,9 @@ namespace CrossPlatform.Drawables
                 default: break;
                 case "Start": drawStart(canvas, DrawableRect); break;
                 case "Game": drawGame(canvas, DrawableRect); break;
+                case "NextStage": drawContinue(canvas, DrawableRect); break;
+                case "Win": drawWin(canvas, DrawableRect); break;
+                case "Fail": drawFail(canvas, DrawableRect); break;
             }
         }
 
@@ -122,6 +125,9 @@ namespace CrossPlatform.Drawables
                         if (levelLayout[currentLevel, i] == "Double")
                         {
                             canvas.FillColor = colorTemp.AddLuminosity(-0.2f);
+                        }
+                        if ((levelLayout[currentLevel, i]) == "Stone"){
+                            canvas.FillColor = Colors.DarkGray;
                         }
 
                         brickReferences[i] = new RectF(brickDrawX, brickDrawY, 50, 25);
@@ -213,13 +219,13 @@ namespace CrossPlatform.Drawables
                     ballPositionX[i] <= paddlePosition + 50)
                 {
                     ballVelocityY[i] = -5;
-                    if (paddleVelocity > 3)
+                    if (paddleVelocity > 2)
                     {
-                        paddleVelocity = 3;
+                        paddleVelocity = 2;
                     }
-                    else if (paddleVelocity < -3)
+                    else if (paddleVelocity < -2)
                     {
-                        paddleVelocity = -3;
+                        paddleVelocity = -2;
                     }
                     ballVelocityX[i] += paddleVelocity;
                 }
@@ -287,15 +293,49 @@ namespace CrossPlatform.Drawables
             bool isWon = true;
             for (var i = 0; i < levelLayout.GetLength(1); i++)
             {
-                if (levelLayout[currentLevel, i] != "Blank")
+                if (levelLayout[currentLevel, i] != "Blank" && levelLayout[currentLevel, i] != "Stone")
                 {
                     isWon = false;
                 }
             }
             if (isWon)
             {
-                gameState = "NextLevel";
+                if (currentLevel != 2)
+                {
+                    gameState = "NextStage";
+                }
+                else
+                {
+                    gameState = "Win";
+                }
             }
+        }
+
+        private void drawContinue(ICanvas canvas, RectF DrawableRect)
+        {
+            canvas.Font = new Microsoft.Maui.Graphics.Font("dpcomic");
+            canvas.FontColor = Colors.White;
+            canvas.DrawString("Score:", 150, 250, HorizontalAlignment.Center);
+            canvas.DrawString(Score.ToString(), 150, 275, HorizontalAlignment.Center);
+            canvas.DrawString("Tap to continue to next stage", 150, 325, HorizontalAlignment.Center);
+        }
+
+        private void drawWin(ICanvas canvas, RectF DrawableRect)
+        {
+            canvas.Font = new Microsoft.Maui.Graphics.Font("dpcomic");
+            canvas.FontColor = Colors.White;
+            canvas.DrawString("Final Score:", 150, 250, HorizontalAlignment.Center);
+            canvas.DrawString(Score.ToString(), 150, 275, HorizontalAlignment.Center);
+            canvas.DrawString("Congratulations! Tap to restart from level 1", 150, 325, HorizontalAlignment.Center);
+        }
+
+        private void drawFail(ICanvas canvas, RectF DrawableRect)
+        {
+            canvas.Font = new Microsoft.Maui.Graphics.Font("dpcomic");
+            canvas.FontColor = Colors.White;
+            canvas.DrawString("Final Score:", 150, 250, HorizontalAlignment.Center);
+            canvas.DrawString(Score.ToString(), 150, 275, HorizontalAlignment.Center);
+            canvas.DrawString("You lost! Tap to restart from level 1", 150, 325, HorizontalAlignment.Center);
         }
     }
 }
